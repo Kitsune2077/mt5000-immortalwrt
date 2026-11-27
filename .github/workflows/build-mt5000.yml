@@ -300,19 +300,21 @@ jobs:
         run: |
           cd immortalwrt
           # master : patches/ = openwrt PR #24237 官方四提交 vendored 原样
-          #         (0001~0004; PR head 0185fe26, 2026-11-17 重推; 已多设备
-          #         Tested-by, 待 maintainer review):
-          #         0001 = 3e95dd6bda RTL8366UB DSA 驱动 + 8021q tagger
-          #                (仅剔除其对 bcm53xx 720 补丁的 2 行偏移同步 —
-          #                 ImmortalWrt 该文件与 openwrt main 不同且与本
-          #                 mediatek 单目标构建无关)
-          #         0002 = 9868cd4bc5 mtk 原生 DSA special-tag 仅限 MTK tagger
-          #         0003 = 4778588cd1 RTL8366UB PPE 卸载 (999-90, 含
+          #         (0001~0004; PR head 5c75875, 2026-11-25 重推, 四提交代码与
+          #         0185fe26 完全一致; 2026-11-26 另加的第 5 个提交只刷新
+          #         realtek PSE 补丁偏移以适配 openwrt main 的 6.18.64, 与本
+          #         mediatek 单目标构建无关, 未引入):
+          #         0001 = 7742bb9155 RTL8366UB DSA 驱动 + 8021q tagger
+          #                (上游已把 bcm53xx/realtek 的偏移刷新拆出本提交,
+          #                 本仓库原样保留其 9 个文件)
+          #         0002 = 6d473d7bac mtk 原生 DSA special-tag 仅限 MTK tagger
+          #         0003 = 88a442b42c RTL8366UB PPE 卸载 (999-90, 含
           #                VLAN-aware 桥支持; 取代旧 0003 的拒绝式方案)
-          #         0004 = 0185fe26 MT5000 板级支持 + factory nvmem
+          #         0004 = 3f967f9cdf MT5000 板级支持 + factory nvmem
           #                (-wpad-basic-mbedtls / 无 reg_1p8v; 02_network
           #                 hunk 已按本基线 a4ba8240d8 的布局重新基准化 —
-          #                 上游原样需 fuzz 2, 而这里的 git apply 不容忍 fuzz)
+          #                 上游已把 glinet 并入 mercusys/tplink 组, 上下文
+          #                 与本基线不同, 而这里的 git apply 不容忍 fuzz)
           #         0005 = 本仓库临时适配层: 刷新 ImmortalWrt 自带
           #                firewall4 fullcone 补丁的 config hunk, 适配
           #                2026-11-08~3722eadc 移除 disable_ipv6 注释后的
@@ -321,6 +323,11 @@ jobs:
           #         已同步 795-01~09/797-00~02/967 全系前置。
           #         PR 合并进 openwrt main 且 ImmortalWrt 跟进后, 0001~0004
           #         即可删除。
+          #         上游评审状态(2026-11-26, dangowrt change-requested): 要求
+          #         把 DSA/nftables/MTK offload 改动拆成独立 PR 细审、795-11
+          #         去掉前向声明改为移动函数、评估 TX 热路径检查对其他设备的
+          #         影响、999-90 不应改通用 nft flow table; 上游未定稿前本仓库
+          #         继续原样 vendored, 不自行改写内核部分。
           # 25.12 : patches-25.12/ = dmsza/openwrt "[25.12] add support for
           #         GL.iNet GL-MT5000" (2eba538, 2026-11-05; 即 PR #24237
           #         1713e8be63 重构终态的 6.12 完整回移, 795-10 + 795-11;

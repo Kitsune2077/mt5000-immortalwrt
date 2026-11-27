@@ -1,4 +1,4 @@
-From 9868cd4bc5b1e6450d28a61afda92fbf913112e9 Mon Sep 17 00:00:00 2001
+From 6d473d7bac0639c807abd98e158814b5798a180c Mon Sep 17 00:00:00 2001
 From: Hongjian Zhang <hongjian.zhang@gl-inet.com>
 Date: Thu, 5 Nov 2026 15:18:02 +0800
 Subject: [PATCH] net: mediatek: restrict native DSA tag handling

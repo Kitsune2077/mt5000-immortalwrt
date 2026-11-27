@@ -1,4 +1,4 @@
-From 3e95dd6bdabfc78d7fc828adaaa2e0eda6ea76e8 Mon Sep 17 00:00:00 2001
+From 7742bb91557868ec273803feb6e7c992107287ad Mon Sep 17 00:00:00 2001
 From: Hongjian Zhang <hongjian.zhang@gl-inet.com>
 Date: Thu, 5 Nov 2026 15:18:02 +0800
 Subject: [PATCH] net: dsa: add Realtek RTL8366UB switch support
@@ -13,13 +13,9 @@ VLAN defaults until DSA configures the ports.
 Allocate DSA protocol ID 200 and refresh affected target patches to
 keep their protocol definitions consistent.
 
-Refresh the existing B53 LED patch offsets after the baseline BCM58xx
-second-CPU-port changes; this only updates two hunk locations.
-
 Link: https://github.com/openwrt/openwrt/pull/24237
 Signed-off-by: Hongjian Zhang <hongjian.zhang@gl-inet.com>
 ---
- ...ogram-LED-registers-from-device-tree.patch |    4 +-
  target/linux/generic/config-6.18              |    2 +
  ...795-10-net-dsa-realtek-add-rtl8366ub.patch | 3816 +++++++++++++++++
  ...2xx-Add-support-for-Motorcomm-YT922x.patch |    8 +-
@@ -29,7 +25,7 @@ Signed-off-by: Hongjian Zhang <hongjian.zhang@gl-inet.com>
  ...1-net-dsa-add-ralink-metadata-tagger.patch |    8 +-
  ...crease-max-ports-for-rtl839x-rtl931x.patch |    4 +-
  ...net-dsa-add-support-for-tag-rtl-otto.patch |   10 +-
- 10 files changed, 3842 insertions(+), 24 deletions(-)
+ 9 files changed, 3840 insertions(+), 22 deletions(-)
  create mode 100644 target/linux/generic/pending-6.18/795-10-net-dsa-realtek-add-rtl8366ub.patch
 
 diff --git a/target/linux/generic/config-6.18 b/target/linux/generic/config-6.18

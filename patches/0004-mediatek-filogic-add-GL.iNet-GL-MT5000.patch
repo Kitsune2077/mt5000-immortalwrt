@@ -1,4 +1,4 @@
-From 0185fe26719df37d0114ea9ce83b39932f19f3e2 Mon Sep 17 00:00:00 2001
+From 3f967f9cdf73954652e8a22c7016529abc0cdfe9 Mon Sep 17 00:00:00 2001
 From: Tao Luo <tao.luo@gl-inet.com>
 Date: Thu, 5 Nov 2026 15:18:02 +0800
 Subject: [PATCH] mediatek: filogic: add GL.iNet GL-MT5000

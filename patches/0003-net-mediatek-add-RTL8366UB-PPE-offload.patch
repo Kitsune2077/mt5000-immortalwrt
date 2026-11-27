@@ -1,4 +1,4 @@
-From 4778588cd1a08c7d1ecaf0eb434aaca2c0dcc0c6 Mon Sep 17 00:00:00 2001
+From 88a442b42c8764dd8f61ba187298094d51f1e52b Mon Sep 17 00:00:00 2001
 From: Hongjian Zhang <hongjian.zhang@gl-inet.com>
 Date: Thu, 5 Nov 2026 15:18:02 +0800
 Subject: [PATCH] net: mediatek: add RTL8366UB PPE offload
